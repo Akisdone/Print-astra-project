@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Profile | Print Astra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#3A7BD5"/><path d="M15 5L17.6 12.4L25 15L17.6 17.6L15 25L12.4 17.6L5 15L12.4 12.4Z" fill="#FFFFFF"/></svg>
+        Print Astra <span style="font-size: 0.8rem; opacity: 0.7; margin-left: 4px;">(Student Portal)</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="new_order.html">New order</a>
+        <a href="order.html">My orders</a>
+        <a href="profile.html" aria-current="page">Profile & Settings</a>
+        <a href="index.html">Log out</a>
+        <button id="theme-toggle" class="btn btn-quiet btn-sm" style="margin-left: 8px; cursor: pointer;">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Student Profile & Settings</h1>
+          <p>Manage your account credentials and campus print preferences.</p>
+        </div>
+      </div>
+
+      <div class="auth-wrap" style="max-width: 600px; margin: 0;">
+        <div class="card">
+          <h2>Account Details</h2>
+          <form onsubmit="event.preventDefault(); alert('Profile settings updated successfully!');">
+            <div class="field">
+              <label for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" value="Student User" required>
+            </div>
+            <div class="field">
+              <label for="profile-email">Email Id</label>
+              <input type="email" id="profile-email" value="student@campus.edu" required>
+            </div>
+            <div class="field">
+              <label for="profile-phone">Phone Number (for SMS token alerts)</label>
+              <input type="text" id="profile-phone" value="+1 (555) 019-2834">
+            </div>
+
+            <h3 style="margin-top: 24px; margin-bottom: 12px;">Default Print Preferences</h3>
+            <div class="field">
+              <label for="default-paper">Default Paper Size</label>
+              <select id="default-paper">
+                <option value="A4" selected>A4</option>
+                <option value="A3">A3</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="check" for="default-duplex">
+                <input type="checkbox" id="default-duplex" checked>
+                Prefer double-sided (duplex) printing by default
+              </label>
+            </div>
+
+            <button class="btn btn-block" type="submit" style="margin-top: 20px;">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

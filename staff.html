@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Astra: Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="var(--accent-blue)"/></svg>
+        Print Astra <span style="font-size: 0.8rem; opacity: 0.7; margin-left: 4px;">(Admin Portal)</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <button id="theme-toggle" class="btn btn-quiet btn-sm" style="margin-left: 8px; cursor: pointer;" aria-label="Toggle Theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Admin Content -->
+  <main class="page">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="admin-welcome-text" style="color: var(--text); opacity: 0.85;">Monitor live print queues, update job statuses, and track revenue analytics.</p>
+        </div>
+      </div>
+
+      <!-- Sales Analytics & Metrics Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px;">
+        
+        <!-- Total Revenue / Kamai Card -->
+        <div class="card" style="padding: 20px;">
+          <p class="muted small" style="margin: 0 0 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Total Revenue</p>
+          <h3 id="stat-revenue" style="font-size: 2.2rem; font-family: var(--font-display); margin: 0; color: var(--accent-blue);">₹0.00</h3>
+          <p class="small muted" style="margin: 4px 0 0;">Earnings from completed orders</p>
+        </div>
+
+        <!-- Total Pages Printed Card -->
+        <div class="card" style="padding: 20px;">
+          <p class="muted small" style="margin: 0 0 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Total Pages Printed</p>
+          <h3 id="stat-pages" style="font-size: 2.2rem; font-family: var(--font-display); margin: 0; color: var(--navy-dark);">0</h3>
+          <p class="small muted" style="margin: 4px 0 0;">Cumulative page count processed</p>
+        </div>
+
+        <!-- Total Orders Card -->
+        <div class="card" style="padding: 20px;">
+          <p class="muted small" style="margin: 0 0 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Total Orders</p>
+          <h3 id="stat-orders" style="font-size: 2.2rem; font-family: var(--font-display); margin: 0; color: var(--navy-dark);">0</h3>
+          <p class="small muted" style="margin: 4px 0 0;">All-time registered requests</p>
+        </div>
+
+        <!-- Active Queue Count Card -->
+        <div class="card" style="padding: 20px;">
+          <p class="muted small" style="margin: 0 0 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Active Queue</p>
+          <h3 id="stat-queue" style="font-size: 2.2rem; font-family: var(--font-display); margin: 0; color: #D97706;">0</h3>
+          <p class="small muted" style="margin: 4px 0 0;">Pending & printing right now</p>
+        </div>
+
+      </div>
+
+      <!-- Live Queue Table Section -->
+      <div class="card">
+        <h2 style="font-size: 1.25rem; margin-bottom: 16px;">Live Print Queue</h2>
+        
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Student</th>
+                <th>File / Details</th>
+                <th>Copies / Pages</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-queue-body">
+              <!-- Dynamically populated rows from app.js will go here -->
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--muted); padding: 24px;">Loading active queue items...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Print Astra. Staff Administration Panel.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

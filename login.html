@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Print Astra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#3A7BD5"/><path d="M15 5L17.6 12.4L25 15L17.6 17.6L15 25L12.4 17.6L5 15L12.4 12.4Z" fill="#FFFFFF"/></svg>
+        Print Astra
+      </a>
+      <nav aria-label="Main">
+        <a href="login.html" aria-current="page">Log in</a>
+        <a class="btn btn-sm" href="register.html">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="auth-wrap">
+        <h1>Log in</h1>
+        <div class="card">
+          <form action="order.html" method="get">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-block" type="submit">Log in</button>
+          </form>
+        </div>
+        <p class="muted" style="margin-top:16px">New here? <a href="register.html">Create an account</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

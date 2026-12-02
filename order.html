@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | Print Astra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#3A7BD5"/><path d="M15 5L17.6 12.4L25 15L17.6 17.6L15 25L12.4 17.6L5 15L12.4 12.4Z" fill="#FFFFFF"/></svg>
+        Print Astra <span style="font-size: 0.8rem; opacity: 0.7; margin-left: 4px;">(Student Portal)</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="new_order.html">New order</a>
+        <a href="order.html" aria-current="page">My orders</a>
+        <a href="profile.html">Profile & Settings</a>
+        <a href="index.html">Log out</a>
+        <button id="theme-toggle" class="btn btn-quiet btn-sm" style="margin-left: 8px; cursor: pointer;">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+
+      <div class="banner" id="placed-banner" hidden>
+        Order placed successfully! Your token has been generated. Check your queue below.
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1>Student Dashboard</h1>
+          <p>Track your print orders and queue tokens live.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn btn-marigold" href="new_order.html">+ New Print Order</a>
+          <a class="btn btn-quiet" href="profile.html">My Profile</a>
+        </div>
+      </div>
+      <!-- Filter tabs -->
+      <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+        <button class="btn btn-sm btn-quiet" id="filter-all" style="background: var(--accent-soft); border-color: var(--accent-blue);" onclick="filterOrders('ALL')">All Orders</button>
+        <button class="btn btn-sm btn-quiet" id="filter-pending" onclick="filterOrders('PENDING')">Pending</button>
+        <button class="btn btn-sm btn-quiet" id="filter-ready" onclick="filterOrders('Ready for pickup')">Ready for Pickup</button>
+      </div>
+      <ul class="order-list" id="dynamic-order-list">
+        <!-- Rendered dynamically via app.js including static fallback items -->
+      </ul>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

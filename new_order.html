@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Order | Print Astra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#3A7BD5"/><path d="M15 5L17.6 12.4L25 15L17.6 17.6L15 25L12.4 17.6L5 15L12.4 12.4Z" fill="#FFFFFF"/></svg>
+        Print Astra <span style="font-size: 0.8rem; opacity: 0.7; margin-left: 4px;">(Student Portal)</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="new_order.html" aria-current="page">New order</a>
+        <a href="order.html">My orders</a>
+        <a href="profile.html">Profile & Settings</a>
+        <a href="index.html">Log out</a>
+        <button id="theme-toggle" class="btn btn-quiet btn-sm" style="margin-left: 8px; cursor: pointer;">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container" style="max-width: 700px;">
+      <div class="page-head">
+        <div>
+          <h1>Create New Print Order</h1>
+          <p>Upload your document and customize your print configuration.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="order-form">
+          <div class="field">
+            <label for="file">Upload PDF Document</label>
+            <input type="file" id="file" accept=".pdf" required>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 4px;" id="file-name">No file chosen (Max size: 25 MB)</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="field">
+              <label for="pages">Number of Pages</label>
+              <input type="number" id="pages" value="1" min="1" max="500" required>
+            </div>
+            <div class="field">
+              <label for="copies">Number of Copies</label>
+              <input type="number" id="copies" value="1" min="1" max="50" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="paper">Paper Size</label>
+            <select id="paper">
+              <option value="A4" selected>A4 Standard</option>
+              <option value="A3">A3 Large Format</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Color Mode</label>
+            <div style="display: flex; gap: 20px; margin-top: 6px;">
+              <label class="check">
+                <input type="radio" name="color" id="color-bw" value="bw" checked> Black & White
+              </label>
+              <label class="check">
+                <input type="radio" name="color" id="color-color" value="color"> Full Color
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check" for="duplex">
+              <input type="checkbox" id="duplex" checked>
+              Print double-sided (duplex)
+            </label>
+          </div>
+
+          <!-- Live Price Summary Box -->
+          <div style="background: var(--accent-soft); padding: 16px; border-radius: 8px; margin: 20px 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-weight: 600; color: var(--navy);">Estimated Total:</span>
+              <span id="total" style="font-size: 1.5rem; font-weight: 700; color: var(--navy);">Rs.2.00</span>
+            </div>
+            <p id="breakdown" style="font-size: 0.85rem; color: var(--muted); margin-top: 4px; margin-bottom: 0;">1 page × 1 copy (A4, B&W, Duplex)</p>
+          </div>
+
+          <button class="btn btn-block btn-marigold" type="submit">Place Order & Generate Token</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

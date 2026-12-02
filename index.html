@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Astra: Portal Selector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Top bar with Log in and Create account -->
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="var(--accent-blue)"/></svg>
+        Print Astra
+      </a>
+      <nav aria-label="Main">
+        <a href="login.html">Log in</a>
+        <a class="btn btn-sm" href="register.html">Create account</a>
+        <button id="theme-toggle" class="btn btn-quiet btn-sm" style="margin-left: 8px; cursor: pointer;" aria-label="Toggle Theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Portal Selection Section -->
+  <main class="page">
+    <div class="container" style="max-width: 650px;">
+      <div class="page-head" style="text-align: center; margin-bottom: 28px;">
+        <h1 style="font-size: clamp(2rem, 4vw, 2.6rem);">Welcome to Print Astra</h1>
+        <p style="margin: 6px auto 0;">Select your portal below to access the student dashboard or manage staff queues.</p>
+      </div>
+
+      <!-- Dashboard Selection Cards -->
+      <div style="display: grid; gap: 20px;">
+        <!-- Student Dashboard Card -->
+        <a href="order.html" class="card student-card" style="text-decoration: none; display: block; border: 2px solid var(--navy); transition: transform 0.15s, box-shadow 0.15s;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h3 style="margin: 0;">Student Dashboard</h3>
+            <span class="pill pill-pending">Portal</span>
+          </div>
+          <p style="font-size: 0.95rem; margin: 0; color: var(--ink);">View active order tokens, track printing progress, and submit new PDF print requests.</p>
+        </a>
+
+        <!-- Admin Dashboard Card -->
+        <a href="staff.html" class="card admin-card" style="text-decoration: none; display: block; border: 2px solid var(--navy); transition: transform 0.15s, box-shadow 0.15s;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h3 style="margin: 0; color: var(--ink);">Admin Dashboard</h3>
+            <span class="pill pill-printing">Staff Only</span>
+          </div>
+          <p style="font-size: 0.95rem; margin: 0; color: var(--ink);">Manage the live print queue, update job statuses (Pending, Printing, Ready), and process pickups.</p>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Print Astra. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
