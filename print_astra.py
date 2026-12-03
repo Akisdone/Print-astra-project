@@ -5,6 +5,7 @@ FastAPI Backend + SQLite Database + Frontend Integration
 
 import os
 import secrets
+import shutil
 import sqlite3
 from datetime import datetime
 from typing import List, Optional
@@ -14,8 +15,19 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr
 
-DB_FILE = "print_astra.db"
-UPLOAD_DIR = "uploads"
+# Base directory for absolute path resolution
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Vercel serverless environment ke liye /tmp path aur seed DB copy logic
+if os.environ.get("VERCEL"):
+    DB_FILE = "/tmp/print_astra.db"
+    UPLOAD_DIR = "/tmp/uploads"
+    SEED_DB = os.path.join(BASE_DIR, "print_astra.db")
+    if os.path.exists(SEED_DB) and not os.path.exists(DB_FILE):
+        shutil.copy2(SEED_DB, DB_FILE)
+else:
+    DB_FILE = os.path.join(BASE_DIR, "print_astra.db")
+    UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
@@ -75,7 +87,7 @@ def init_db():
         FOREIGN KEY(option_id) REFERENCES print_options(id)
     );
     """)
-    
+
     cursor.execute("SELECT id FROM users WHERE id = 1")
     if not cursor.fetchone():
         cursor.execute(
@@ -102,9 +114,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Base directory for absolute path resolution
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Mount static files folder correctly
 app.mount("/static", StaticFiles(directory=BASE_DIR), name="static")
@@ -234,7 +243,7 @@ def login_user(credentials: UserLogin):
 
     if not user or user["password_hash"] != credentials.password:
         raise HTTPException(status_code=401, detail="Invalid username or password")
-    
+
     return {
         "message": "Login successful",
         "user_id": user["id"],
@@ -251,18 +260,18 @@ async def upload_document(
     ext = os.path.splitext(file.filename)[1].lower()
     if ext not in ['.pdf', '.docx']:
         raise HTTPException(status_code=400, detail="Unsupported file format. Only .pdf and .docx are allowed.")
-    
+
     filename = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{secrets.token_hex(4)}{ext}"
     file_path = os.path.join(UPLOAD_DIR, filename)
-    
+
     content = await file.read()
     file_size = len(content)
     if file_size > 50 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="File size exceeds 50MB limit.")
-    
+
     with open(file_path, "wb") as f:
         f.write(content)
-    
+
     page_count = max(1, file_size // 15000)
 
     conn = sqlite3.connect(DB_FILE)
