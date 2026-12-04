@@ -1,15 +1,3 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "print_astra.py",
-      "use": "@vercel/python"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "print_astra.py"
-    }
-  ]
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
 }

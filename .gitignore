@@ -1,0 +1,6 @@
+*.db
+.env
+uploads/
+__pycache__/
+.venv/
+setup_db.py

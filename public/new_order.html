@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
           <div class="field">
             <label for="file">Upload PDF Document</label>
             <input type="file" id="file" accept=".pdf" required>
-            <p class="muted" style="font-size: 0.85rem; margin-top: 4px;" id="file-name">No file chosen (Max size: 25 MB)</p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 4px;" id="file-name">No file chosen (Max size: 4 MB)</p>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
@@ -91,12 +91,13 @@
             <p id="breakdown" style="font-size: 0.85rem; color: var(--muted); margin-top: 4px; margin-bottom: 0;">1 page × 1 copy (A4, B&W, Duplex)</p>
           </div>
 
+          <p class="error-text" id="order-error"></p>
           <button class="btn btn-block btn-marigold" type="submit">Place Order & Generate Token</button>
         </form>
       </div>
     </div>
   </main>
 
-  <script src="/static/app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
